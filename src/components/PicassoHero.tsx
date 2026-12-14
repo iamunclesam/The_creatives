@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowRight, Sparkles, AlertCircle } from 'lucide-react';
 import { PicassoAbstractFace, PicassoGeometricStar, PicassoPalettePatch } from './PicassoArt';
 
@@ -30,10 +31,10 @@ export const PicassoHero: React.FC<HeroProps> = ({ onRegisterClick }) => {
               <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#18181B] text-white border-2 border-[#18181B] font-mono text-[10px] sm:text-[11px] font-black uppercase tracking-wider shadow-[2px_2px_0px_#18181B]">
                 <span>EMERGENCEX PLATFORM</span>
               </span>
-              <a href="/events" className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#FFE600] text-[#18181B] border-2 border-[#18181B] font-mono text-[10px] sm:text-[11px] font-black uppercase tracking-wider shadow-[2px_2px_0px_#18181B] rotate-[-1deg] hover:bg-[#FF4D00] hover:text-white transition-colors">
+              <Link to="/events" className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#FFE600] text-[#18181B] border-2 border-[#18181B] font-mono text-[10px] sm:text-[11px] font-black uppercase tracking-wider shadow-[2px_2px_0px_#18181B] rotate-[-1deg] hover:bg-[#FF4D00] hover:text-white transition-colors">
                 <span className="w-2 h-2 rounded-full bg-[#E02B20] animate-ping" />
                 <span>UPCOMING EVENTS →</span>
-              </a>
+              </Link>
             </div>
 
             {/* Main Punchy Headline */}
@@ -57,12 +58,12 @@ export const PicassoHero: React.FC<HeroProps> = ({ onRegisterClick }) => {
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform stroke-[2.5]" />
               </button>
 
-              <a
-                href="/events"
+              <Link
+                to="/events"
                 className="inline-flex items-center justify-center gap-2 bg-white hover:bg-[#FEF9C3] text-[#18181B] px-6 py-4 font-mono font-black text-xs uppercase tracking-wider border-2 border-[#18181B] shadow-[3px_3px_0px_#18181B] transition-colors"
               >
                 <span>SEE UPCOMING EVENTS ↓</span>
-              </a>
+              </Link>
             </div>
 
             {/* Perks Tag */}
