@@ -58,7 +58,7 @@ export const PicassoHero: React.FC<HeroProps> = ({ onRegisterClick }) => {
               </button>
 
               <a
-                href="#hangout"
+                href="/events"
                 className="inline-flex items-center justify-center gap-2 bg-white hover:bg-[#FEF9C3] text-[#18181B] px-6 py-4 font-mono font-black text-xs uppercase tracking-wider border-2 border-[#18181B] shadow-[3px_3px_0px_#18181B] transition-colors"
               >
                 <span>SEE UPCOMING EVENTS ↓</span>
