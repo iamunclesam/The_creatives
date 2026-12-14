@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowUpRight, Menu, X, Sparkles } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 
 interface NavbarProps {
   onRegisterClick: () => void;
@@ -56,12 +57,11 @@ export const PicassoNavbar: React.FC<NavbarProps> = ({ onRegisterClick, onPartne
             <nav className="hidden md:flex items-center gap-7 text-xs font-mono uppercase tracking-wider text-[#18181B] font-extrabold">
               <a href="#struggle" className="hover:text-[#FF4D00] transition-colors">What We Fix</a>
               <a href="#workshops" className="hover:text-[#FF4D00] transition-colors">Craft Labs</a>
-              <a href="#benefits" className="hover:text-[#FF4D00] transition-colors">The Stack</a>
               <a href="#mentors" className="hover:text-[#FF4D00] transition-colors">Mentors</a>
-              <a href="#hangout" className="text-[#FF4D00] hover:text-[#18181B] transition-colors flex items-center gap-1.5 font-black">
+              <Link to="/events" className="text-[#FF4D00] hover:text-[#18181B] transition-colors flex items-center gap-1.5 font-black">
                 <span className="w-2 h-2 rounded-full bg-[#E02B20] animate-ping" />
-                <span>Dec 12 Meetup</span>
-              </a>
+                <span>Events</span>
+              </Link>
               <button
                 onClick={onPartnerClick}
                 className="hover:text-[#FF4D00] transition-colors"
@@ -76,7 +76,7 @@ export const PicassoNavbar: React.FC<NavbarProps> = ({ onRegisterClick, onPartne
                 onClick={onRegisterClick}
                 className="bg-[#FF4D00] hover:bg-[#18181B] text-white px-5 py-2.5 font-mono font-black text-xs uppercase tracking-wider transition-all border-2 border-[#18181B] shadow-[3px_3px_0px_#18181B] hover:translate-x-0.5 hover:translate-y-0.5 active:translate-x-1 active:translate-y-1 flex items-center gap-1.5"
               >
-                <span>JOIN EMERGENCEX</span>
+                <span>JOIN COMMUNITY</span>
                 <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
               </button>
             </div>
@@ -97,18 +97,18 @@ export const PicassoNavbar: React.FC<NavbarProps> = ({ onRegisterClick, onPartne
       {mobileMenuOpen && (
         <div className="md:hidden fixed inset-x-0 top-[60px] sm:top-[66px] bottom-0 z-[999] bg-[#FAF7F0] border-t-[2.5px] border-[#18181B] p-6 flex flex-col justify-between overflow-y-auto shadow-2xl">
           <div className="space-y-3 pt-2">
-            <a
-              href="#hangout"
+            <Link
+              to="/events"
               onClick={() => setMobileMenuOpen(false)}
               className="flex items-center justify-between p-3.5 bg-[#FFE600] border-2 border-[#18181B] shadow-[3px_3px_0px_#18181B]"
             >
               <span className="font-syne font-black text-lg text-[#18181B] uppercase">
-                ★ DEC 12 TECH MEETUP
+                ★ UPCOMING EVENTS
               </span>
               <span className="text-[10px] font-mono font-black bg-[#FF4D00] text-white px-2 py-0.5 border border-[#18181B]">
-                UPCOMING
+                2 EVENTS
               </span>
-            </a>
+            </Link>
 
             <a
               href="#struggle"
@@ -125,18 +125,11 @@ export const PicassoNavbar: React.FC<NavbarProps> = ({ onRegisterClick, onPartne
               02 // CRAFT LABS
             </a>
             <a
-              href="#benefits"
-              onClick={() => setMobileMenuOpen(false)}
-              className="block font-syne font-black text-2xl text-[#18181B] hover:text-[#FF4D00] py-2 border-b border-[#18181B]/15"
-            >
-              03 // THE STACK
-            </a>
-            <a
               href="#mentors"
               onClick={() => setMobileMenuOpen(false)}
               className="block font-syne font-black text-2xl text-[#18181B] hover:text-[#FF4D00] py-2 border-b border-[#18181B]/15"
             >
-              04 // PRACTITIONERS
+              03 // PRACTITIONERS
             </a>
 
             {/* Brand Opportunity Card */}
@@ -158,10 +151,10 @@ export const PicassoNavbar: React.FC<NavbarProps> = ({ onRegisterClick, onPartne
               }}
               className="w-full bg-[#FF4D00] hover:bg-[#18181B] text-white py-4 font-mono font-black text-xs uppercase tracking-widest border-2 border-[#18181B] shadow-[4px_4px_0px_#18181B] active:translate-x-0.5 active:translate-y-0.5"
             >
-              RESERVE YOUR SPOT
+              JOIN THE COMMUNITY
             </button>
             <p className="text-center text-[10px] font-mono text-[#18181B]/70 font-bold">
-              DEC 12 MEETUP & 2K27 SUMMIT • ADO-EKITI
+              EVENTS IN ADO-EKITI • FREE ENTRY
             </p>
           </div>
         </div>

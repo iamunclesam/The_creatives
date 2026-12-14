@@ -7,40 +7,40 @@ export const PicassoWorkspaces: React.FC = () => {
       tag: "DESIGN",
       badgeColor: "bg-[#FF4D00] text-white",
       borderColor: "border-[#FF4D00]",
-      title: "Graphic Design & Branding",
-      lead: "Stop making ₦5k logos. Learn brand systems companies pay thousands of dollars for.",
+      title: "Product Design & Branding",
+      lead: "Global brands don't want cheap logos — they want perspective. Yours is the asset. Learn to package visual identities that clients pay thousands for.",
       image: "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=800&q=80",
       skills: ["Brand Systems", "Font & Color", "USD Rate Cards"]
     },
     {
       num: "02",
-      tag: "VIDEO",
+      tag: "VISUALS",
       badgeColor: "bg-[#2563EB] text-white",
       borderColor: "border-[#2563EB]",
-      title: "Video Making & Cinema",
-      lead: "You don't need expensive gear. Shoot cinema and viral commercials on what you have.",
+      title: "Photography & Videography",
+      lead: "The world's biggest campaigns are made by people with a clear vision, not the most expensive gear. Build yours and get paid for it anywhere.",
       image: "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=80",
-      skills: ["Lighting on a Budget", "Color Grade", "Directing"]
+      skills: ["Lighting on a Budget", "Color Grading", "Commercial Directing"]
     },
     {
       num: "03",
-      tag: "AUDIO",
+      tag: "CODE",
       badgeColor: "bg-[#FFE600] text-[#18181B]",
       borderColor: "border-[#FFE600]",
-      title: "Music & Beat Production",
-      lead: "Stop sending unplayed beats. Master pro Afrobeats mixing and streaming royalties.",
-      image: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80",
-      skills: ["Afrobeats Mixing", "Sync Licensing", "Royalties"]
+      title: "Web Design & Development",
+      lead: "Geography doesn't show up in a codebase. Learn to build products that clients never need to meet you to trust — and pay top rates for.",
+      image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80",
+      skills: ["Responsive UI", "Animations", "Remote Dev Gigs"]
     },
     {
       num: "04",
-      tag: "CODE",
+      tag: "STORY",
       badgeColor: "bg-[#10B981] text-white",
       borderColor: "border-[#10B981]",
-      title: "Web Design & Dev",
-      lead: "Build high-speed, interactive websites that growing businesses pay top dollar for.",
-      image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80",
-      skills: ["Responsive UI", "Animations", "Remote Dev Gigs"]
+      title: "Storytelling & Brand Narrative",
+      lead: "Every brand that moves people has a story that moves first. Learn to write copy, scripts, and content that make audiences feel something — and act on it.",
+      image: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=600&q=80",
+      skills: ["Brand Copywriting", "Scriptwriting", "Content Strategy"]
     }
   ];
 

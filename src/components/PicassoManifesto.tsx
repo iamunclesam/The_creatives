@@ -13,7 +13,7 @@ export const PicassoManifesto: React.FC<ManifestoProps> = ({ onRegisterClick }) 
       cardBg: "bg-[#FFF1F2]",
       icon: DollarSign,
       problem: "Ghost Invoices",
-      reality: "Clients promising future gigs then vanishing when payment is due.",
+      reality: "You keep accepting 'let's keep in touch' because you haven't built the structure that makes clients pay upfront.",
       solution: "Upfront pricing structures & simple deposit contracts.",
     },
     {
@@ -22,7 +22,7 @@ export const PicassoManifesto: React.FC<ManifestoProps> = ({ onRegisterClick }) 
       cardBg: "bg-[#EFF6FF]",
       icon: EyeOff,
       problem: "Building Alone",
-      reality: "Stuck in your room guessing if your portfolio actually works.",
+      reality: "Nobody around you has broken out yet — so there's no proof it's possible. That changes here.",
       solution: "Live portfolio teardowns from working practitioners.",
     },
     {
@@ -31,7 +31,7 @@ export const PicassoManifesto: React.FC<ManifestoProps> = ({ onRegisterClick }) 
       cardBg: "bg-[#FEF9C3]",
       icon: Flame,
       problem: "Undercharging",
-      reality: "Charging ₦10,000 for work worth $1,500+ on global markets.",
+      reality: "Your work is priced for the room you grew up in, not the room you're trying to get into.",
       solution: "The exact blueprint to pitch and close international clients.",
     }
   ];
@@ -102,7 +102,7 @@ export const PicassoManifesto: React.FC<ManifestoProps> = ({ onRegisterClick }) 
             STAGE SPOTLIGHT FOR YOUR BRAND.
           </h3>
           <p className="font-sans text-xs sm:text-sm text-white/90 max-w-xl">
-            Have a design studio, fashion capsule, agency, or tech product? Get on stage in front of 1,500+ attendees to tell your story and meet paying clients.
+            Have a design studio, photography brand, agency, or tech product? Get on stage in front of 1,500+ attendees to tell your story and meet paying clients.
           </p>
         </div>
 

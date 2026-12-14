@@ -32,7 +32,7 @@ export const PicassoFooter: React.FC = () => {
 
       <div className="pt-4 flex flex-col sm:flex-row items-center justify-between text-[11px] font-mono text-[#18181B]/60 font-bold gap-2">
         <span>© 2K27 EMERGENCE<span className="text-[#E02B20] text-[1.2em] font-black inline-block ml-0.5">X</span> • ALL RIGHTS RESERVED</span>
-        <span className="text-[#FF4D00]">BUILT FOR THE AMBITIOUS AFRICAN CREATIVE</span>
+        <span className="text-[#FF4D00]">BUILT FOR THE CREATIVE WHO'S READY TO OPERATE WITHOUT LIMITS</span>
       </div>
     </footer>
   );

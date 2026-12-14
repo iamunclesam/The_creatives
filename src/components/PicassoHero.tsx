@@ -30,21 +30,21 @@ export const PicassoHero: React.FC<HeroProps> = ({ onRegisterClick }) => {
               <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#18181B] text-white border-2 border-[#18181B] font-mono text-[10px] sm:text-[11px] font-black uppercase tracking-wider shadow-[2px_2px_0px_#18181B]">
                 <span>EMERGENCEX PLATFORM</span>
               </span>
-              <a href="#hangout" className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#FFE600] text-[#18181B] border-2 border-[#18181B] font-mono text-[10px] sm:text-[11px] font-black uppercase tracking-wider shadow-[2px_2px_0px_#18181B] rotate-[-1deg] hover:bg-[#FF4D00] hover:text-white transition-colors">
+              <a href="/events" className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#FFE600] text-[#18181B] border-2 border-[#18181B] font-mono text-[10px] sm:text-[11px] font-black uppercase tracking-wider shadow-[2px_2px_0px_#18181B] rotate-[-1deg] hover:bg-[#FF4D00] hover:text-white transition-colors">
                 <span className="w-2 h-2 rounded-full bg-[#E02B20] animate-ping" />
-                <span>UPCOMING: DEC 12 MEETUP</span>
+                <span>UPCOMING EVENTS →</span>
               </a>
             </div>
 
             {/* Main Punchy Headline */}
             <h1 className="font-syne font-extrabold text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] text-[#18181B] tracking-tight uppercase leading-[1.05] sm:leading-[0.98] break-words">
-              STOP WORKING FOR "EXPOSURE". <br className="hidden sm:inline" />
-              <span className="font-serif italic font-normal text-[#FF4D00] lowercase tracking-normal">time to</span> EMERGE.
+              THE WORLD IS HIRING. <br className="hidden sm:inline" />
+              <span className="font-serif italic font-normal text-[#FF4D00] lowercase tracking-normal">are you</span> BUILT FOR IT?
             </h1>
 
             {/* Lean Product Copy */}
             <p className="font-sans text-base sm:text-lg text-[#18181B]/85 max-w-lg leading-relaxed font-medium">
-              EmergenceX is the product and platform helping African creatives master high-income craft, stop undercharging, and get paid what they're actually worth.
+              EmergenceX is the platform helping African creatives rewire how they work, how they charge, and who they work for — because the ceiling was never the market. It was the mindset.
             </p>
 
             {/* Action Buttons */}
@@ -53,7 +53,7 @@ export const PicassoHero: React.FC<HeroProps> = ({ onRegisterClick }) => {
                 onClick={onRegisterClick}
                 className="group inline-flex items-center justify-center gap-3 bg-[#FF4D00] hover:bg-[#18181B] text-white px-7 sm:px-9 py-4 font-mono font-black text-xs uppercase tracking-wider transition-all border-2 border-[#18181B] shadow-[4px_4px_0px_#18181B] active:translate-x-1 active:translate-y-1 w-full sm:w-auto"
               >
-                <span>JOIN EMERGENCEX</span>
+                <span>JOIN THE COMMUNITY</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform stroke-[2.5]" />
               </button>
 
@@ -61,7 +61,7 @@ export const PicassoHero: React.FC<HeroProps> = ({ onRegisterClick }) => {
                 href="#hangout"
                 className="inline-flex items-center justify-center gap-2 bg-white hover:bg-[#FEF9C3] text-[#18181B] px-6 py-4 font-mono font-black text-xs uppercase tracking-wider border-2 border-[#18181B] shadow-[3px_3px_0px_#18181B] transition-colors"
               >
-                <span>SEE DEC 12 MEETUP ↓</span>
+                <span>SEE UPCOMING EVENTS ↓</span>
               </a>
             </div>
 
@@ -123,7 +123,7 @@ export const PicassoHero: React.FC<HeroProps> = ({ onRegisterClick }) => {
         <div className="border-[2.5px] border-[#18181B] p-5 bg-[#EFF6FF] shadow-[4px_4px_0px_#18181B] flex items-center justify-between hover:translate-y-[-2px] transition-transform">
           <div>
             <p className="font-syne font-black text-3xl text-[#2563EB]">4 Labs</p>
-            <p className="font-mono text-xs text-[#18181B] uppercase font-black mt-0.5">Design, Cinema, Audio, Code</p>
+            <p className="font-mono text-xs text-[#18181B] uppercase font-black mt-0.5">Design, Visuals, Code, Story</p>
           </div>
           <span className="w-9 h-9 rounded-full bg-[#2563EB] border-2 border-[#18181B] flex items-center justify-center text-white font-mono text-xs font-black shrink-0 shadow-[2px_2px_0px_#18181B]">
             4

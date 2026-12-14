@@ -31,7 +31,7 @@ export const PreEventHangout: React.FC<PreEventProps> = ({ onRegisterClick }) =>
             </h2>
 
             <p className="font-sans text-sm sm:text-base text-[#18181B]/85 leading-relaxed font-medium max-w-xl">
-              An intimate hands-on workshop in Ado-Ekiti. 80 seats. Bring your laptop for live building, design teardowns, and 1-on-1 portfolio feedback before the main 2K27 summit.
+              An intimate hands-on workshop in Ado-Ekiti. 80 seats. Bring your laptop and your work — live builds, design and portfolio teardowns, and 1-on-1 feedback before the main 2K27 summit. This is where the shift starts.
             </p>
 
             {/* Quick Feature Pills */}
@@ -51,7 +51,7 @@ export const PreEventHangout: React.FC<PreEventProps> = ({ onRegisterClick }) =>
               <div className="bg-white border-2 border-[#18181B] p-3 shadow-[2px_2px_0px_#18181B]">
                 <Sparkles className="w-4 h-4 text-[#10B981] mb-1 stroke-[2.5]" />
                 <p className="font-syne font-black text-xs uppercase text-[#18181B]">The Network</p>
-                <p className="font-sans text-[11px] text-[#18181B]/70">Connect with active builders</p>
+                <p className="font-sans text-[11px] text-[#18181B]/70">Connect with designers, coders & storytellers</p>
               </div>
             </div>
           </div>
@@ -79,7 +79,7 @@ export const PreEventHangout: React.FC<PreEventProps> = ({ onRegisterClick }) =>
                 onClick={onRegisterClick}
                 className="w-full bg-[#FF4D00] hover:bg-[#18181B] text-white py-4 font-mono font-black text-xs uppercase tracking-wider border-2 border-[#18181B] shadow-[4px_4px_0px_#18181B] transition-all flex items-center justify-center gap-2 active:translate-x-0.5 active:translate-y-0.5"
               >
-                <span>RSVP FOR DEC 12</span>
+                <span>JOIN THE COMMUNITY</span>
                 <ArrowRight className="w-4 h-4 stroke-[2.5]" />
               </button>
               <p className="text-[10px] font-mono text-[#18181B]/60 font-bold mt-2">

@@ -11,7 +11,7 @@ export const PicassoWhyAttend: React.FC<WhyAttendProps> = ({ onRegisterClick }) 
       num: "01",
       badgeColor: "bg-[#FF4D00] text-white",
       title: "Portfolio Teardowns",
-      desc: "No polite compliments. Direct feedback on why clients pass on your work.",
+      desc: "What you think is a presentation problem is usually a positioning problem. We fix both — directly, in the room.",
       tag: "FIX YOUR BOOK",
       icon: Eye
     },
@@ -19,7 +19,7 @@ export const PicassoWhyAttend: React.FC<WhyAttendProps> = ({ onRegisterClick }) 
       num: "02",
       badgeColor: "bg-[#2563EB] text-white",
       title: "USD Pricing Blueprint",
-      desc: "Real invoices, deposit strategies, and foreign currency contracts.",
+      desc: "The rate gap between local and international clients isn't about quality. It's about who you believe you're for.",
       tag: "STOP UNDERCHARGING",
       icon: DollarSign
     },
@@ -27,7 +27,7 @@ export const PicassoWhyAttend: React.FC<WhyAttendProps> = ({ onRegisterClick }) 
       num: "03",
       badgeColor: "bg-[#FFE600] text-[#18181B]",
       title: "Stage Spotlight",
-      desc: "Take the microphone to introduce your creative brand to 1,500+ attendees.",
+      desc: "Take the microphone to introduce your creative brand to 1,500+ attendees. No pitch decks. Real audience.",
       tag: "SHOWCASE WORK",
       icon: Trophy
     },
@@ -35,7 +35,7 @@ export const PicassoWhyAttend: React.FC<WhyAttendProps> = ({ onRegisterClick }) 
       num: "04",
       badgeColor: "bg-[#10B981] text-white",
       title: "The Network",
-      desc: "Connect with ambitious videographers, designers, coders, and producers.",
+      desc: "The right room changes what you think is possible. Connect with photographers, designers, coders, and storytellers building at a different level.",
       tag: "COLLABORATORS",
       icon: Users
     },
@@ -43,7 +43,7 @@ export const PicassoWhyAttend: React.FC<WhyAttendProps> = ({ onRegisterClick }) 
       num: "05",
       badgeColor: "bg-[#18181B] text-white",
       title: "The Modern Stack",
-      desc: "The exact AI tools and workflow setups lean studios use to ship 5x faster.",
+      desc: "The exact AI tools and workflow setups lean creative studios use to ship better work, faster — and charge more for it.",
       tag: "FASTER EXECUTION",
       icon: Zap
     },
@@ -51,7 +51,7 @@ export const PicassoWhyAttend: React.FC<WhyAttendProps> = ({ onRegisterClick }) 
       num: "06",
       badgeColor: "bg-[#FF4D00] text-white",
       title: "Creator Toolkit",
-      desc: "Ready-to-use client contracts, pricing calculators, and invoice scripts.",
+      desc: "Ready-to-use client contracts, pricing calculators, and invoice scripts. Leave with tools you can use tomorrow.",
       tag: "TOOLKITS",
       icon: Coffee
     }
@@ -117,7 +117,7 @@ export const PicassoWhyAttend: React.FC<WhyAttendProps> = ({ onRegisterClick }) 
       </div>
 
       {/* Pop Callout Banner */}
-      <div className="mt-8 border-[2.5px] border-[#18181B] p-6 bg-[#FEF9C3] shadow-[5px_5px_0px_#18181B] flex flex-col sm:flex-row items-center justify-between gap-6 rounded-tr-3xl">
+      {/* <div className="mt-8 border-[2.5px] border-[#18181B] p-6 bg-[#FEF9C3] shadow-[5px_5px_0px_#18181B] flex flex-col sm:flex-row items-center justify-between gap-6 rounded-tr-3xl">
         <div className="space-y-1 text-center sm:text-left">
           <span className="text-[10px] font-mono font-black uppercase tracking-widest text-[#FF4D00]">
             ZERO HIDDEN FEES • ZERO UPSALE
@@ -133,7 +133,7 @@ export const PicassoWhyAttend: React.FC<WhyAttendProps> = ({ onRegisterClick }) 
         >
           CLAIM PASS NOW
         </button>
-      </div>
+      </div> */}
     </section>
   );
 };

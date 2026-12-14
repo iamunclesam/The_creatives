@@ -1,280 +1,244 @@
 import React, { useState } from 'react';
-import { X, Sparkles, Check, ArrowRight, Ticket, Calendar, MapPin, Download, QrCode } from 'lucide-react';
-import confetti from 'canvas-confetti';
-import { eventConfig, ticketTiers } from '../data/summitData';
-import { TicketTier } from '../types';
+import { X, ArrowRight, Check, Loader2 } from 'lucide-react';
+
+const WHATSAPP_LINK = (import.meta as { env?: { VITE_WHATSAPP_LINK?: string } }).env?.VITE_WHATSAPP_LINK || 'https://chat.whatsapp.com/CdA4l9TXop2CwZkivvwJyq';
 
 interface RegistrationModalProps {
   isOpen: boolean;
   onClose: () => void;
-  selectedTier: TicketTier | null;
+  selectedTier?: unknown; // kept for interface compatibility, unused
 }
 
-export const RegistrationModal: React.FC<RegistrationModalProps> = ({
-  isOpen,
-  onClose,
-  selectedTier: initialSelectedTier
-}) => {
-  const [selectedTierId, setSelectedTierId] = useState<string>(
-    initialSelectedTier ? initialSelectedTier.id : ticketTiers[0].id
-  );
+type Step = 'form' | 'loading' | 'success' | 'error';
+
+export const RegistrationModal: React.FC<RegistrationModalProps> = ({ isOpen, onClose }) => {
+  const [step, setStep] = useState<Step>('form');
+  const [errorMsg, setErrorMsg] = useState('');
+
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [discipline, setDiscipline] = useState('Design & UI/UX');
-  const [experienceLevel, setExperienceLevel] = useState('1 - 3 years');
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [registrationRef, setRegistrationRef] = useState('');
+  const [discipline, setDiscipline] = useState('Design & Branding');
 
-  if (!isOpen) return null;
-
-  const currentTier = ticketTiers.find(t => t.id === selectedTierId) || ticketTiers[0];
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-
-    // Trigger celebratory confetti
-    confetti({
-      particleCount: 120,
-      spread: 70,
-      origin: { y: 0.6 },
-      colors: ['#FF4600', '#FF8A00', '#FFFFFF', '#FF2A2A']
-    });
-
-    const ref = `EX-${Math.floor(100000 + Math.random() * 900000)}`;
-    setRegistrationRef(ref);
-    setIsSubmitted(true);
-  };
-
-  const handleReset = () => {
-    setIsSubmitted(false);
+  const handleClose = () => {
+    // Reset on close so the form is fresh next time
+    setStep('form');
+    setFullName('');
+    setEmail('');
+    setPhone('');
+    setDiscipline('Design & Branding');
+    setErrorMsg('');
     onClose();
   };
 
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setStep('loading');
+
+    try {
+      const res = await fetch('/api/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fullName, email, phone, discipline }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        setErrorMsg(data.error || 'Something went wrong. Please try again.');
+        setStep('error');
+        return;
+      }
+
+      setStep('success');
+    } catch {
+      setErrorMsg('Could not connect. Check your internet and try again.');
+      setStep('error');
+    }
+  };
+
+  if (!isOpen) return null;
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="relative w-full max-w-2xl bg-[#141416] border border-white/15 rounded-3xl overflow-hidden shadow-2xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+      <div className="relative w-full max-w-md bg-[#FAF6EE] border-[3px] border-[#18181B] shadow-[8px_8px_0px_#18181B] overflow-hidden max-h-[90vh] overflow-y-auto">
+
+        {/* Close */}
         <button
-          onClick={onClose}
-          className="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition-colors z-10"
+          onClick={handleClose}
+          className="absolute top-4 right-4 w-8 h-8 bg-white border-2 border-[#18181B] flex items-center justify-center hover:bg-[#FF4D00] hover:text-white transition-colors z-10 shadow-[2px_2px_0px_#18181B]"
         >
           <X className="w-4 h-4" />
         </button>
 
-        {!isSubmitted ? (
+        {/* ── FORM STATE ── */}
+        {(step === 'form' || step === 'loading') && (
           <div>
-            <div className="space-y-2 mb-6">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF4600]/10 border border-[#FF4600]/30 text-xs font-mono font-bold text-[#FF4600]">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>OFFICIAL SUMMIT ACCREDITATION</span>
-              </div>
-              <h3 className="font-display font-black text-2xl sm:text-3xl text-white">
-                Get Your Pass
-              </h3>
-              <p className="text-xs sm:text-sm text-[#94949E]">
-                RSVP for the upcoming <strong>Dec 12th Tech Workshop</strong> or claim your <strong>Emergence<span className="text-[#E02B20] text-[1.2em] font-black inline-block">X</span></strong> pass.
+            {/* Header */}
+            <div className="bg-[#FF4D00] px-6 py-6 border-b-[3px] border-[#18181B]">
+              <span className="font-mono text-[10px] font-black uppercase tracking-widest text-[#FFE600]">
+                EMERGENCEX COMMUNITY
+              </span>
+              <h2 className="font-syne font-black text-2xl text-white uppercase mt-1 leading-tight">
+                JOIN THE COMMUNITY
+              </h2>
+              <p className="font-sans text-xs text-white/80 mt-1 font-medium">
+                Free entry. First to know when events drop.
               </p>
             </div>
 
-            {/* Select Tier Pills */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
-              {ticketTiers.map(tier => (
-                <button
-                  type="button"
-                  key={tier.id}
-                  onClick={() => setSelectedTierId(tier.id)}
-                  className={`p-3.5 rounded-2xl border text-left transition-all ${
-                    selectedTierId === tier.id
-                      ? 'border-[#FF4600] bg-[#FF4600]/10 shadow-lg'
-                      : 'border-white/10 bg-white/[0.02] hover:bg-white/5'
-                  }`}
-                >
-                  <p className="text-[10px] font-mono text-[#FF4600] uppercase font-bold">{tier.badge}</p>
-                  <p className="font-display font-bold text-xs text-white mt-1">
-                    {tier.name.includes("EmergenceX") ? (
-                      <>
-                        {tier.name.replace("EmergenceX", "Emergence")}
-                        <span className="text-[#E02B20] text-[1.18em] font-black inline-block">X</span>
-                      </>
-                    ) : (
-                      tier.name
-                    )}
-                  </p>
-                </button>
-              ))}
-            </div>
-
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-mono text-white/70 uppercase mb-1.5">
-                    Full Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="e.g. Oluwaseun Adeleke"
-                    value={fullName}
-                    onChange={e => setFullName(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-[#FF4600]"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-mono text-white/70 uppercase mb-1.5">
-                    Email Address *
-                  </label>
-                  <input
-                    type="email"
-                    required
-                    placeholder="e.g. seun@creativestudio.ng"
-                    value={email}
-                    onChange={e => setEmail(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-[#FF4600]"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-mono text-white/70 uppercase mb-1.5">
-                    Phone / WhatsApp Number *
-                  </label>
-                  <input
-                    type="tel"
-                    required
-                    placeholder="+234 800 000 0000"
-                    value={phone}
-                    onChange={e => setPhone(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm placeholder:text-white/30 focus:outline-none focus:border-[#FF4600]"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-mono text-white/70 uppercase mb-1.5">
-                    Primary Creative Discipline
-                  </label>
-                  <select
-                    value={discipline}
-                    onChange={e => setDiscipline(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl bg-[#1B1B1E] border border-white/10 text-white text-sm focus:outline-none focus:border-[#FF4600]"
-                  >
-                    <option value="Design & UI/UX">Design & UI/UX</option>
-                    <option value="Software & Creative Dev">Software & Creative Dev</option>
-                    <option value="Photography & Cinematography">Photography & Cinematography</option>
-                    <option value="Music & Audio Engineering">Music & Audio Engineering</option>
-                    <option value="Content Creation & Media">Content Creation & Media</option>
-                    <option value="Startup Founder / Entrepreneur">Startup Founder / Entrepreneur</option>
-                  </select>
-                </div>
+            {/* Form */}
+            <form onSubmit={handleSubmit} className="p-6 space-y-4">
+              <div>
+                <label className="block font-mono text-[10px] font-black uppercase text-[#18181B]/60 mb-1.5">
+                  Full Name *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={fullName}
+                  onChange={e => setFullName(e.target.value)}
+                  placeholder="Oluwaseun Adeleke"
+                  className="w-full px-4 py-3 bg-white border-2 border-[#18181B] font-sans text-sm text-[#18181B] placeholder:text-[#18181B]/30 focus:outline-none focus:border-[#FF4D00] shadow-[2px_2px_0px_#18181B]"
+                />
               </div>
 
               <div>
-                <label className="block text-xs font-mono text-white/70 uppercase mb-1.5">
-                  Experience Level
+                <label className="block font-mono text-[10px] font-black uppercase text-[#18181B]/60 mb-1.5">
+                  Email Address *
                 </label>
-                <div className="grid grid-cols-3 gap-2">
-                  {['Aspiring / Student', '1 - 3 years', 'Senior / Lead'].map(lvl => (
-                    <button
-                      type="button"
-                      key={lvl}
-                      onClick={() => setExperienceLevel(lvl)}
-                      className={`py-2 px-3 rounded-xl text-xs font-mono border transition-all ${
-                        experienceLevel === lvl
-                          ? 'border-[#FF4600] bg-[#FF4600]/20 text-white font-bold'
-                          : 'border-white/10 text-white/60 hover:text-white'
-                      }`}
-                    >
-                      {lvl}
-                    </button>
-                  ))}
-                </div>
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={e => setEmail(e.target.value)}
+                  placeholder="seun@studio.ng"
+                  className="w-full px-4 py-3 bg-white border-2 border-[#18181B] font-sans text-sm text-[#18181B] placeholder:text-[#18181B]/30 focus:outline-none focus:border-[#FF4D00] shadow-[2px_2px_0px_#18181B]"
+                />
               </div>
 
-              <div className="pt-2">
-                <button
-                  type="submit"
-                  className="w-full bg-[#FF4600] hover:bg-[#E03D00] text-white py-4 rounded-full font-display font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl shadow-[#FF4600]/30 transition-all hover:scale-[1.01]"
+              <div>
+                <label className="block font-mono text-[10px] font-black uppercase text-[#18181B]/60 mb-1.5">
+                  WhatsApp Number *
+                </label>
+                <input
+                  type="tel"
+                  required
+                  value={phone}
+                  onChange={e => setPhone(e.target.value)}
+                  placeholder="+234 800 000 0000"
+                  className="w-full px-4 py-3 bg-white border-2 border-[#18181B] font-sans text-sm text-[#18181B] placeholder:text-[#18181B]/30 focus:outline-none focus:border-[#FF4D00] shadow-[2px_2px_0px_#18181B]"
+                />
+              </div>
+
+              <div>
+                <label className="block font-mono text-[10px] font-black uppercase text-[#18181B]/60 mb-1.5">
+                  What do you do?
+                </label>
+                <select
+                  value={discipline}
+                  onChange={e => setDiscipline(e.target.value)}
+                  className="w-full px-4 py-3 bg-white border-2 border-[#18181B] font-sans text-sm text-[#18181B] focus:outline-none focus:border-[#FF4D00] shadow-[2px_2px_0px_#18181B]"
                 >
-                  <span>CONFIRM RESERVATION</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
+                  <option>Design & Branding</option>
+                  <option>Photography & Videography</option>
+                  <option>Web Development</option>
+                  <option>Storytelling & Copywriting</option>
+                  <option>Content Creation</option>
+                  <option>Creative Entrepreneur</option>
+                  <option>Other</option>
+                </select>
               </div>
 
-              <p className="text-[11px] text-center text-[#94949E]">
-                By registering, you agree to receive official event dispatches and calendar synchronization.
+              <button
+                type="submit"
+                disabled={step === 'loading'}
+                className="w-full bg-[#18181B] hover:bg-[#FF4D00] disabled:opacity-60 text-white py-4 font-mono font-black text-xs uppercase tracking-wider border-2 border-[#18181B] shadow-[4px_4px_0px_#FF4D00] transition-all flex items-center justify-center gap-2 mt-2"
+              >
+                {step === 'loading' ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>JOINING...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>JOIN THE COMMUNITY</span>
+                    <ArrowRight className="w-4 h-4 stroke-[2.5]" />
+                  </>
+                )}
+              </button>
+
+              <p className="text-center font-mono text-[10px] text-[#18181B]/40 font-bold">
+                100% FREE • NO SPAM • ADO-EKITI
               </p>
             </form>
           </div>
-        ) : (
-          /* Confirmation State with Digital Boarding Pass */
-          <div className="text-center space-y-6 py-4 animate-in zoom-in-95 duration-300">
-            <div className="w-16 h-16 rounded-full bg-[#FF4600]/20 border border-[#FF4600] flex items-center justify-center text-[#FF4600] mx-auto">
-              <Check className="w-8 h-8" />
+        )}
+
+        {/* ── SUCCESS STATE ── */}
+        {step === 'success' && (
+          <div className="p-8 text-center space-y-6">
+            {/* Check badge */}
+            <div className="w-16 h-16 bg-[#FF4D00] border-[3px] border-[#18181B] flex items-center justify-center mx-auto shadow-[4px_4px_0px_#18181B]">
+              <Check className="w-8 h-8 text-white stroke-[3]" />
             </div>
 
-            <div className="space-y-1">
-              <h3 className="font-display font-black text-2xl sm:text-3xl text-white">
-                Spot Reserved Successfully!
+            <div className="space-y-2">
+              <span className="font-mono text-[10px] font-black uppercase tracking-widest text-[#FF4D00]">
+                YOU'RE IN
+              </span>
+              <h3 className="font-syne font-black text-2xl text-[#18181B] uppercase leading-tight">
+                Welcome to the community,<br />
+                {fullName.split(' ')[0]}.
               </h3>
-              <p className="text-xs sm:text-sm text-[#94949E]">
-                Welcome to the movement, <strong className="text-white">{fullName}</strong>. Your registration is confirmed.
+              <p className="font-sans text-sm text-[#18181B]/70 font-medium leading-relaxed max-w-xs mx-auto">
+                Check your email for a welcome message. Now join the WhatsApp community to stay in the loop on events and dates.
               </p>
             </div>
 
-            {/* Digital Pass Card */}
-            <div className="max-w-md mx-auto p-6 rounded-3xl bg-gradient-to-b from-[#1E1E24] to-[#141416] border border-white/15 shadow-2xl text-left relative overflow-hidden">
-              <div className="absolute top-0 right-0 bg-[#FF4600] text-white font-mono font-bold text-[10px] px-3 py-1 rounded-bl-xl tracking-wider">
-                {currentTier.name}
-              </div>
+            {/* WhatsApp CTA — primary action */}
+            <a
+              href={WHATSAPP_LINK}
+              target="_blank"
+              rel="noreferrer"
+              className="w-full bg-[#25D366] hover:bg-[#1ebe59] text-white py-4 font-mono font-black text-xs uppercase tracking-wider border-2 border-[#18181B] shadow-[4px_4px_0px_#18181B] transition-all flex items-center justify-center gap-2"
+            >
+              {/* WhatsApp icon inline */}
+              <svg className="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+              <span>JOIN WHATSAPP COMMUNITY</span>
+            </a>
 
-              <div className="flex items-center gap-2 mb-4">
-                <Sparkles className="w-4 h-4 text-[#FF4600]" />
-                <span className="font-display font-bold text-sm text-white">
-                  EMERGENCE<span className="text-[#E02B20] text-[1.25em] font-black inline-block ml-0.5">X</span> 2K27
-                </span>
-              </div>
-
-              <div className="space-y-2 border-b border-white/10 pb-4">
-                <p className="text-[10px] font-mono uppercase text-white/50">DELEGATE NAME</p>
-                <p className="font-display font-bold text-lg text-white">{fullName || "Honored Creative Delegate"}</p>
-                <p className="text-xs text-[#94949E] font-mono">{discipline} • {experienceLevel}</p>
-              </div>
-
-              <div className="py-4 grid grid-cols-2 gap-4 border-b border-white/10 text-xs">
-                <div>
-                  <span className="text-[10px] font-mono text-white/50 block">EVENT ACCESS</span>
-                  <span className="font-semibold text-white">Dec 12th Hangout & 2K27</span>
-                </div>
-                <div>
-                  <span className="text-[10px] font-mono text-white/50 block">PASS CODE</span>
-                  <span className="font-mono font-bold text-[#FF4600]">{registrationRef}</span>
-                </div>
-              </div>
-
-              <div className="pt-4 flex items-center justify-between">
-                <div>
-                  <p className="text-[10px] font-mono text-white/50">VENUE</p>
-                  <p className="text-xs font-semibold text-white">Civic Centre, Ado-Ekiti</p>
-                </div>
-                <div className="w-12 h-12 bg-white rounded-lg p-1 flex items-center justify-center">
-                  <QrCode className="w-10 h-10 text-black" />
-                </div>
-              </div>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
-              <button
-                onClick={handleReset}
-                className="px-6 py-3 rounded-full bg-[#FF4600] text-white font-display font-bold text-xs uppercase tracking-wider shadow-lg"
-              >
-                Done
-              </button>
-            </div>
+            <button
+              onClick={handleClose}
+              className="w-full bg-white hover:bg-[#FEF9C3] text-[#18181B] py-3 font-mono font-black text-xs uppercase tracking-wider border-2 border-[#18181B] shadow-[3px_3px_0px_#18181B] transition-colors"
+            >
+              DONE
+            </button>
           </div>
         )}
+
+        {/* ── ERROR STATE ── */}
+        {step === 'error' && (
+          <div className="p-8 text-center space-y-5">
+            <div className="w-16 h-16 bg-[#FFF1F2] border-[3px] border-[#18181B] flex items-center justify-center mx-auto shadow-[4px_4px_0px_#18181B]">
+              <X className="w-8 h-8 text-[#FF4D00] stroke-[3]" />
+            </div>
+            <div className="space-y-2">
+              <h3 className="font-syne font-black text-xl text-[#18181B] uppercase">Something went wrong</h3>
+              <p className="font-sans text-sm text-[#18181B]/70">{errorMsg}</p>
+            </div>
+            <button
+              onClick={() => setStep('form')}
+              className="w-full bg-[#FF4D00] hover:bg-[#18181B] text-white py-3.5 font-mono font-black text-xs uppercase tracking-wider border-2 border-[#18181B] shadow-[3px_3px_0px_#18181B] transition-all"
+            >
+              TRY AGAIN
+            </button>
+          </div>
+        )}
+
       </div>
     </div>
   );
 };
-

@@ -107,3 +107,23 @@ export interface TicketTier {
   ctaText: string;
 }
 
+export interface UpcomingEvent {
+  id: string;
+  title: string;
+  type: 'Workshop' | 'Summit' | 'Meetup' | 'Masterclass' | 'Showcase';
+  date: string;
+  dateISO: string;
+  time: string;
+  location: string;
+  city: string;
+  capacity: string;
+  isFree: boolean;
+  price?: string;
+  description: string;
+  highlights: string[];
+  status: 'upcoming' | 'live' | 'past';
+  registrationUrl: string;
+  badgeColor: string;
+  accentColor: string;
+}
+

@@ -34,7 +34,7 @@ export const PicassoTicketCanvas: React.FC<TicketProps> = ({ onRegisterClick }) 
             </h3>
 
             <p className="font-sans text-sm sm:text-base text-[#18181B]/85 max-w-xl leading-relaxed font-medium">
-              One full pass unlocks everything: entry to the upcoming <strong>Dec 12th Tech Workshop</strong>, priority access to the <strong>2K27 Main Summit</strong>, and official creator toolkits.
+              Everything you do after this is built on what you decide to believe is within reach. One pass unlocks the <strong>Dec 12th Tech Workshop</strong>, priority access to the <strong>2K27 Main Summit</strong>, and official creator toolkits.
             </p>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-3 font-mono text-xs border-t-2 border-[#18181B]/20">

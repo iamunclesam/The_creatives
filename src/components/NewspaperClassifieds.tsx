@@ -4,7 +4,7 @@ export const NewspaperClassifieds: React.FC = () => {
   const desks = [
     {
       deskNo: "DESK 01",
-      title: "Graphic Design & Branding",
+      title: "Product Design & Branding",
       lead: "Logos, posters, fonts, and clean visuals for real paying clients.",
       image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
       skills: ["Building brand identities for clients", "Choosing the right fonts & colors", "Packaging African style for global brands"]

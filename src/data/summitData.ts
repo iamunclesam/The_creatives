@@ -1,4 +1,4 @@
-import { EventConfig, Speaker, ExperienceCardItem, ScheduleItem, WhyAttendItem, CommunityShowcaseItem, PartnerCategory, TicketTier } from '../types';
+import { EventConfig, Speaker, ExperienceCardItem, ScheduleItem, WhyAttendItem, CommunityShowcaseItem, PartnerCategory, TicketTier, UpcomingEvent } from '../types';
 
 export const eventConfig: EventConfig = {
   name: "EmergenceX 2K27",
@@ -499,3 +499,53 @@ export const faqList = [
   }
 ];
 
+
+export const upcomingEvents: UpcomingEvent[] = [
+  {
+    id: "jan-hangout",
+    title: "January Hangout",
+    type: "Meetup",
+    date: "January 2027",
+    dateISO: "2027-01-01",
+    time: "TBA",
+    location: "Ceci Supermarket, Ado-Ekiti",
+    city: "Ado-Ekiti",
+    capacity: "Limited seats",
+    isFree: true,
+    description: "The first EmergenceX gathering of the year — held at Ceci Supermarket. An informal meetup for creatives in the community to connect, share work, and get into the right headspace for the year ahead.",
+    highlights: [
+      "Open networking with local creatives",
+      "Informal portfolio sharing",
+      "Community building & introductions",
+      "Kickoff conversations for 2027",
+    ],
+    status: "upcoming",
+    registrationUrl: "#register",
+    badgeColor: "bg-[#2563EB] text-white",
+    accentColor: "#2563EB",
+  },
+  {
+    id: "the-creatives-summit",
+    title: "The Creatives",
+    type: "Summit",
+    date: "Date TBA",
+    dateISO: "2027-12-01",
+    time: "TBA",
+    location: "Ado-Ekiti, Ekiti State",
+    city: "Ado-Ekiti",
+    capacity: "1,500+ seats",
+    isFree: true,
+    description: "The main event. A full-day gathering of 1,500+ creatives — designers, photographers, videographers, coders, and storytellers — coming together to build, learn, and shift what they believe is possible.",
+    highlights: [
+      "4 Craft Labs: Design, Visuals, Code, Storytelling",
+      "Keynotes & fireside conversations",
+      "Stage spotlight for your brand",
+      "Portfolio teardowns & USD pricing blueprint",
+      "Creator toolkits & networking",
+    ],
+    status: "upcoming",
+    registrationUrl: "#register",
+    badgeColor: "bg-[#FF4D00] text-white",
+    accentColor: "#FF4D00",
+  },
+];
