@@ -57,7 +57,7 @@ export const PicassoNavbar: React.FC<NavbarProps> = ({ onRegisterClick, onPartne
             <nav className="hidden md:flex items-center gap-7 text-xs font-mono uppercase tracking-wider text-[#18181B] font-extrabold">
               <a href="#struggle" className="hover:text-[#FF4D00] transition-colors">What We Fix</a>
               <a href="#workshops" className="hover:text-[#FF4D00] transition-colors">Craft Labs</a>
-              <a href="#mentors" className="hover:text-[#FF4D00] transition-colors">Mentors</a>
+              {/* <a href="#mentors" className="hover:text-[#FF4D00] transition-colors">Mentors</a> */}
               <Link to="/events" className="text-[#FF4D00] hover:text-[#18181B] transition-colors flex items-center gap-1.5 font-black">
                 <span className="w-2 h-2 rounded-full bg-[#E02B20] animate-ping" />
                 <span>Events</span>
