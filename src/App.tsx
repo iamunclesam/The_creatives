@@ -33,7 +33,7 @@ function HomePage({
       <main>
         <PicassoHero onRegisterClick={() => onRegisterClick()} />
         <PicassoTicker />
-        <PreEventHangout onRegisterClick={() => onRegisterClick()} />
+        {/* <PreEventHangout onRegisterClick={() => onRegisterClick()} /> */}
         <PicassoManifesto onRegisterClick={() => onRegisterClick()} />
         <PicassoWorkspaces />
         <PicassoWhyAttend onRegisterClick={() => onRegisterClick()} />
