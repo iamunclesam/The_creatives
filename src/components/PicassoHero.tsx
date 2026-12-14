@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Sparkles, AlertCircle } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { PicassoAbstractFace, PicassoGeometricStar, PicassoPalettePatch } from './PicassoArt';
 
 interface HeroProps {
@@ -73,37 +73,43 @@ export const PicassoHero: React.FC<HeroProps> = ({ onRegisterClick }) => {
             </div>
           </div>
 
-          {/* Right Column: High-Contrast Pop Collage Visual */}
-          <div className="lg:col-span-5 relative flex justify-center items-center pt-2 sm:pt-0">
-            {/* Abstract Picasso Contour Face Layer */}
-            <div className="absolute -top-10 -right-6 hidden sm:block z-20 pointer-events-none opacity-90 drop-shadow-[4px_4px_0px_rgba(0,0,0,0.15)]">
-              <PicassoAbstractFace size={230} />
+          {/* Right Column: Pure Abstract Cubist Composition — no images */}
+          <div className="lg:col-span-5 relative flex justify-center items-center pt-2 sm:pt-0 min-h-[320px]">
+
+            {/* Large canary background block */}
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div className="w-[260px] sm:w-[300px] h-[300px] sm:h-[340px] bg-[#FFE600] border-[3px] border-[#18181B] shadow-[8px_8px_0px_#18181B] rotate-[-3deg]" />
             </div>
 
-            {/* Overlapping Asymmetrical Framed Portrait with Electric Canary & Orange Pop */}
-            <div className="relative w-full max-w-[260px] xs:max-w-[280px] sm:max-w-[310px] aspect-[3/4] border-[3px] border-[#18181B] bg-[#FFE600] p-2.5 shadow-[8px_8px_0px_#18181B] rotate-0 sm:rotate-[-2deg] hover:rotate-0 transition-transform duration-300">
-              <div className="w-full h-full overflow-hidden border-2 border-[#18181B] bg-black relative">
-                <img
-                  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85"
-                  alt="Young Nigerian Creative"
-                  className="w-full h-full object-cover grayscale contrast-125 hover:grayscale-0 transition-all duration-500"
-                />
-                
-                {/* Pop Sticker Top-Left */}
-                <div className="absolute top-2.5 left-2.5 bg-[#18181B] text-white border-2 border-[#18181B] font-mono font-black text-[10px] px-2.5 py-1 uppercase tracking-wider shadow-[2px_2px_0px_#18181B] rotate-[-3deg]">
-                  CREATIVE PLATFORM
-                </div>
+            {/* Orange offset block */}
+            <div className="absolute top-6 right-4 sm:right-8 w-24 h-24 bg-[#FF4D00] border-[3px] border-[#18181B] shadow-[4px_4px_0px_#18181B] rotate-[6deg] pointer-events-none" />
 
-                {/* Pop Sticker Bottom */}
-                <div className="absolute bottom-2.5 left-2.5 right-2.5 bg-white border-2 border-[#18181B] p-2 text-center shadow-[3px_3px_0px_#18181B]">
-                  <span className="font-syne font-extrabold text-xs text-[#18181B] uppercase block">
-                    EMERGENCE<span className="text-[#E02B20] text-[1.28em] font-black inline-block ml-0.5">X</span>
-                  </span>
-                  <span className="font-mono text-[9px] text-[#FF4D00] font-black uppercase">
-                    ACCELERATOR FOR BUILDERS
-                  </span>
-                </div>
-              </div>
+            {/* Blue accent block */}
+            <div className="absolute bottom-8 left-4 sm:left-6 w-16 h-16 bg-[#2563EB] border-[3px] border-[#18181B] shadow-[3px_3px_0px_#18181B] rotate-[-8deg] pointer-events-none" />
+
+            {/* Picasso abstract face — centrepiece */}
+            <div className="relative z-10 drop-shadow-[6px_6px_0px_rgba(0,0,0,0.18)]">
+              <PicassoAbstractFace size={220} />
+            </div>
+
+            {/* Geometric star accent */}
+            <div className="absolute bottom-10 right-6 sm:right-10 z-10 opacity-90 rotate-[15deg]">
+              <PicassoGeometricStar size={56} />
+            </div>
+
+            {/* Pop label */}
+            <div className="absolute top-4 left-4 sm:left-6 z-20 bg-[#18181B] text-white border-2 border-[#18181B] font-mono font-black text-[10px] px-3 py-1.5 uppercase tracking-wider shadow-[2px_2px_0px_#FF4D00] rotate-[-2deg]">
+              CREATIVE PLATFORM
+            </div>
+
+            {/* Bottom wordmark chip */}
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 bg-white border-2 border-[#18181B] px-4 py-2 text-center shadow-[3px_3px_0px_#18181B] whitespace-nowrap">
+              <span className="font-syne font-extrabold text-xs text-[#18181B] uppercase">
+                EMERGENCE<span className="text-[#E02B20] text-[1.28em] font-black inline-block ml-0.5">X</span>
+              </span>
+              <span className="font-mono text-[9px] text-[#FF4D00] font-black uppercase block">
+                ACCELERATOR FOR BUILDERS
+              </span>
             </div>
           </div>
         </div>
